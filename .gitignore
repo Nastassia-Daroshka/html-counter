@@ -1,0 +1,15 @@
+.DS_Store
+
+# macOS metadata in nested folders
+**/.DS_Store
+
+# Editor temp files
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

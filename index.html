@@ -18,6 +18,30 @@
       justify-content: center;
       background: pink;
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      transition: background 0.25s ease;
+    }
+
+    .cute-bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.5;
+      background-image: url('cute.jpg.avif');
+      background-repeat: repeat;
+      background-size: 360px auto;
+      background-position: top left;
+      transition: opacity 0.25s ease;
+    }
+
+    .app {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.4rem;
+      position: relative;
+      z-index: 10;
+      width: min(980px, 94vw);
     }
 
     .counter {
@@ -26,37 +50,153 @@
       gap: 2rem;
     }
 
+    .difficulty-panel {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.45rem 0.6rem;
+      border-radius: 999px;
+      border: 2px solid rgba(110, 30, 57, 0.4);
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .top-stats,
+    .control-row,
+    .meta-row {
+      display: flex;
+      gap: 0.6rem;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      border: 2px solid rgba(110, 30, 57, 0.4);
+      background: rgba(255, 255, 255, 0.25);
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #7a1233;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .card {
+      min-width: 270px;
+      max-width: 420px;
+      border-radius: 14px;
+      border: 2px solid rgba(110, 30, 57, 0.36);
+      background: rgba(255, 255, 255, 0.28);
+      padding: 0.6rem 0.8rem;
+      color: #5c1630;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .card h4 {
+      font-size: 0.9rem;
+      margin-bottom: 0.35rem;
+      letter-spacing: 0.04em;
+    }
+
+    .card ul {
+      list-style: none;
+      display: grid;
+      gap: 0.28rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .difficulty-label {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #710f2e;
+      letter-spacing: 0.04em;
+      margin-right: 0.2rem;
+    }
+
+    .difficulty-btn {
+      width: auto;
+      height: 36px;
+      border-radius: 999px;
+      padding: 0 0.85rem;
+      font-size: 0.88rem;
+      font-weight: 800;
+      left: 0 !important;
+      top: 0 !important;
+    }
+
+    .difficulty-btn.active {
+      border-color: rgba(233, 63, 122, 0.95);
+      box-shadow: 0 0 0 3px rgba(233, 63, 122, 0.18);
+    }
+
+    .small-btn {
+      width: auto;
+      height: 40px;
+      border-radius: 999px;
+      padding: 0 0.95rem;
+      font-size: 0.84rem;
+      font-weight: 800;
+      left: 0 !important;
+      top: 0 !important;
+    }
+
     .count {
       font-size: 6rem;
       font-weight: 700;
-      color: #f1f5f9;
+      color: #ffffff;
       min-width: 160px;
       text-align: center;
       font-variant-numeric: tabular-nums;
       transition: color 0.2s;
+      text-shadow:
+        1px 0 0 #c95b80,
+        -1px 0 0 #c95b80,
+        0 1px 0 #c95b80,
+        0 -1px 0 #c95b80,
+        1px 1px 0 #c95b80,
+        -1px -1px 0 #c95b80,
+        1px -1px 0 #c95b80,
+        -1px 1px 0 #c95b80;
     }
 
-    .count.positive { color: #34d399; }
-    .count.negative { color: #f87171; }
+    .count.positive { color: #ffffff; }
+    .count.negative { color: #ffffff; }
 
     button {
       width: 64px;
       height: 64px;
       border-radius: 50%;
-      border: 2px solid #334155;
-      background: #1e293b;
+      border: 2px solid rgba(110, 30, 57, 0.85);
+      background: linear-gradient(
+        135deg,
+        rgba(116, 29, 61, 0.5),
+        rgba(74, 16, 35, 0.35)
+      );
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       color: #f1f5f9;
       font-size: 1.75rem;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      transition: background 0.15s, border-color 0.15s, transform 0.1s, box-shadow 0.15s, opacity 0.15s, left 0.12s linear, top 0.12s linear;
     }
 
     button:hover {
-      background: #334155;
-      border-color: #475569;
+      background: linear-gradient(
+        135deg,
+        rgba(140, 38, 75, 0.56),
+        rgba(92, 22, 48, 0.42)
+      );
+      border-color: rgba(140, 38, 75, 0.9);
+      box-shadow: 0 0 0 4px rgba(140, 38, 75, 0.2);
     }
 
     button:active {
@@ -64,31 +204,1062 @@
     }
 
     .btn-minus:hover {
-      border-color: #f87171;
-      color: #f87171;
+      border-color: #f97393;
+      color: #ffe4e6;
+    }
+
+    .btn-minus {
+      background: linear-gradient(
+        135deg,
+        rgba(116, 29, 61, 0.35),
+        rgba(74, 16, 35, 0.22)
+      );
+      border-color: rgba(110, 30, 57, 0.58);
+      opacity: 0.62;
     }
 
     .btn-plus:hover {
-      border-color: #34d399;
-      color: #34d399;
+      border-color: #fb7185;
+      color: #fff1f2;
+    }
+
+    .effects-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .hard-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(33, 0, 5, 0.84);
+      color: #ffe4e6;
+      font-size: clamp(2rem, 8vw, 6rem);
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      text-align: center;
+      text-shadow: 0 0 24px rgba(248, 113, 113, 0.65);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms ease;
+    }
+
+    .hard-overlay.show {
+      opacity: 1;
+    }
+
+    .hard-image-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      pointer-events: none;
+      opacity: 0;
+      background: center / cover no-repeat url('hard.jpg');
+      transition: opacity 1200ms ease;
+    }
+
+    .hard-image-overlay.show-full {
+      opacity: 1;
+    }
+
+    .hard-image-overlay.faded {
+      opacity: 0.15;
+    }
+
+    .max-win-overlay,
+    .result-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 280ms ease;
+    }
+
+    .max-win-overlay.show,
+    .result-overlay.show {
+      opacity: 1;
+    }
+
+    .max-win-overlay .label,
+    .result-overlay .label {
+      font-size: clamp(2.1rem, 10vw, 7rem);
+      font-weight: 900;
+      color: #7a2600;
+      text-shadow: 0 8px 28px rgba(255, 255, 255, 0.75);
+      letter-spacing: 0.04em;
+      padding: 1rem;
+    }
+
+    .result-overlay .label {
+      font-size: clamp(1.1rem, 4vw, 2.2rem);
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 18px;
+      border: 3px solid rgba(110, 30, 57, 0.65);
+      color: #5c1630;
+      min-width: min(86vw, 560px);
+    }
+
+    .coin-rain {
+      position: fixed;
+      left: 0;
+      top: 0;
+      transform: translate(-50%, -50%);
+      font-size: clamp(1.8rem, 4vw, 3.2rem);
+      animation: coin-fall 2500ms linear forwards;
+      z-index: 25;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .ambient-particle {
+      position: fixed;
+      left: 0;
+      top: 0;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      user-select: none;
+      z-index: 12;
+      opacity: 0;
+      animation: easy-float 6500ms linear forwards;
+      filter: drop-shadow(0 3px 10px rgba(255, 255, 255, 0.35));
+    }
+
+    .ambient-particle.normal {
+      filter: drop-shadow(0 4px 12px rgba(56, 189, 248, 0.45));
+    }
+
+    .boss-btn {
+      position: fixed;
+      z-index: 45;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 5vh;
+      width: auto;
+      height: 90px;
+      min-width: 280px;
+      border-radius: 22px;
+      padding: 0 1.5rem;
+      font-size: 1.8rem;
+      font-weight: 900;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 260ms ease, transform 180ms ease;
+    }
+
+    .boss-btn.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) scale(1.03);
+    }
+
+    .symbol-particle,
+    .firework-rain-particle,
+    .cheer-text,
+    .transfer-chip {
+      position: fixed;
+      left: 0;
+      top: 0;
+      transform: translate(-50%, -50%);
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .symbol-particle {
+      font-weight: 800;
+      color: #ffe4e6;
+      text-shadow: 0 2px 8px rgba(76, 5, 32, 0.35);
+      animation: symbol-burst 700ms ease-out forwards;
+    }
+
+    .firework-rain-particle {
+      width: 8px;
+      height: 18px;
+      border-radius: 6px;
+      animation: firework-rain 1600ms linear forwards;
+    }
+
+    .cheer-text {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #fff1f2;
+      text-shadow: 0 4px 16px rgba(76, 5, 32, 0.35);
+      animation: cheer-fall 1700ms ease-out forwards;
+    }
+
+    .boost-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      align-items: center;
+    }
+
+    .boost-row {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .boost-btn {
+      width: auto;
+      height: 52px;
+      border-radius: 14px;
+      padding: 0 1rem;
+      border: 2px solid rgba(110, 30, 57, 0.85);
+      color: #f1f5f9;
+      font-size: 1.05rem;
+      font-weight: 700;
+      background: linear-gradient(
+        135deg,
+        rgba(116, 29, 61, 0.5),
+        rgba(74, 16, 35, 0.35)
+      );
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    .boost-btn:hover {
+      border-color: rgba(140, 38, 75, 0.9);
+      background: linear-gradient(
+        135deg,
+        rgba(140, 38, 75, 0.56),
+        rgba(92, 22, 48, 0.42)
+      );
+      box-shadow: 0 0 0 3px rgba(140, 38, 75, 0.16);
+    }
+
+    .boost-btn.minus {
+      background: linear-gradient(
+        135deg,
+        rgba(116, 29, 61, 0.35),
+        rgba(74, 16, 35, 0.22)
+      );
+      border-color: rgba(110, 30, 57, 0.58);
+      opacity: 0.55;
+    }
+
+    .boost-btn.minus:hover {
+      opacity: 0.68;
+    }
+
+    .btn-evade {
+      position: relative;
+      left: 0;
+      top: 0;
+    }
+
+    .transfer-chip {
+      border-radius: 999px;
+      padding: 0.45rem 0.75rem;
+      background: rgba(255, 241, 242, 0.95);
+      color: #831843;
+      font-weight: 800;
+      font-size: 1.1rem;
+      box-shadow: 0 8px 24px rgba(76, 5, 32, 0.28);
+      transition: left 500ms cubic-bezier(0.22, 1, 0.36, 1), top 500ms cubic-bezier(0.22, 1, 0.36, 1), opacity 500ms;
+    }
+
+    .transfer-chip.is-moving {
+      opacity: 0;
+    }
+
+    .transfer-chip.positive {
+      color: #831843;
+    }
+
+    .transfer-chip.negative {
+      color: #9f1239;
+    }
+
+    body.hard-mode {
+      background: #3a000a;
+    }
+
+    body.normal-mode {
+      background: #8fd3ff;
+    }
+
+    body.hard-mode .cute-bg-layer {
+      opacity: 0;
+    }
+
+    body.hard-mode .difficulty-panel {
+      background: rgba(87, 0, 16, 0.45);
+      border-color: rgba(251, 113, 133, 0.45);
+    }
+
+    body.hard-mode .difficulty-label {
+      color: #ffe4e6;
+    }
+
+    body.hard-mode .count {
+      text-shadow:
+        1px 0 0 #8a102c,
+        -1px 0 0 #8a102c,
+        0 1px 0 #8a102c,
+        0 -1px 0 #8a102c,
+        1px 1px 0 #8a102c,
+        -1px -1px 0 #8a102c,
+        1px -1px 0 #8a102c,
+        -1px 1px 0 #8a102c;
+    }
+
+    body.hard-mode button {
+      border-color: rgba(185, 28, 71, 0.92);
+      background: linear-gradient(
+        135deg,
+        rgba(153, 27, 27, 0.58),
+        rgba(69, 10, 10, 0.45)
+      );
+    }
+
+    body.hard-mode button:hover {
+      border-color: rgba(251, 113, 133, 0.95);
+      background: linear-gradient(
+        135deg,
+        rgba(220, 38, 38, 0.68),
+        rgba(127, 29, 29, 0.5)
+      );
+      box-shadow: 0 0 0 4px rgba(248, 113, 113, 0.22);
+    }
+
+    body.hard-mode .btn-minus,
+    body.hard-mode .boost-btn.minus {
+      opacity: 0.5;
+    }
+
+    body.hard-mode .count,
+    body.hard-mode .difficulty-label,
+    body.hard-mode .pill,
+    body.hard-mode .card h4,
+    body.hard-mode .card li,
+    body.hard-mode button {
+      animation: horror-shake 170ms steps(2, end) infinite;
+      transform-origin: center;
+    }
+
+    body.hard-mode .count {
+      animation-duration: 130ms;
+    }
+
+    body.hard-mode .small-btn,
+    body.hard-mode .boost-btn {
+      animation-duration: 145ms;
+    }
+
+    body.max-win {
+      background: #ffd739 !important;
+    }
+
+    body.max-win .cute-bg-layer {
+      opacity: 0.08;
+    }
+
+    @keyframes symbol-burst {
+      from {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.72);
+      }
+      to {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.45);
+      }
+    }
+
+    @keyframes firework-rain {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) rotate(0deg) scale(0.9);
+      }
+      12% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(16deg) scale(0.55);
+      }
+    }
+
+    @keyframes cheer-fall {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.8);
+      }
+      18% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.15);
+      }
+    }
+
+    @keyframes coin-fall {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) rotate(0deg) scale(0.85);
+      }
+      7% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(600deg) scale(1.3);
+      }
+    }
+
+    @keyframes easy-float {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.85);
+      }
+      12% {
+        opacity: 0.72;
+      }
+      65% {
+        opacity: 0.5;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.18);
+      }
+    }
+
+    @keyframes horror-shake {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+      10% { transform: translate(-1px, 1px) rotate(-0.8deg) scale(1.01); }
+      20% { transform: translate(2px, -1px) rotate(0.7deg) scale(0.99); }
+      30% { transform: translate(-2px, -1px) rotate(-0.9deg) scale(1.01); }
+      40% { transform: translate(2px, 2px) rotate(0.8deg) scale(1); }
+      50% { transform: translate(-1px, -2px) rotate(-0.7deg) scale(0.99); }
+      60% { transform: translate(1px, 2px) rotate(0.6deg) scale(1.02); }
+      70% { transform: translate(-2px, 1px) rotate(-0.6deg) scale(1); }
+      80% { transform: translate(2px, -2px) rotate(0.7deg) scale(0.99); }
+      90% { transform: translate(-1px, 2px) rotate(-0.8deg) scale(1.01); }
+      100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+    }
+
+    @media (max-width: 680px) {
+      .count {
+        font-size: 4.5rem;
+      }
+
+      .counter {
+        gap: 1rem;
+      }
+
+      .boost-btn {
+        height: 46px;
+        font-size: 0.95rem;
+      }
+
+      .card {
+        min-width: 88vw;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="counter">
-    <button class="btn-minus" onclick="update(-1)" aria-label="Decrease">−</button>
-    <div class="count" id="count">0</div>
-    <button class="btn-plus" onclick="update(1)" aria-label="Increase">+</button>
+  <div class="cute-bg-layer" id="cuteBgLayer"></div>
+  <div class="effects-layer" id="effectsLayer"></div>
+  <div class="hard-image-overlay" id="hardImageOverlay"></div>
+  <div class="hard-overlay" id="hardOverlay">READY? HA-HA-HA</div>
+  <div class="max-win-overlay" id="maxWinOverlay"><div class="label" id="maxWinLabel">MAX WIN!</div></div>
+  <div class="result-overlay" id="resultOverlay"><div class="label" id="resultLabel"></div></div>
+  <div class="app">
+    <div class="difficulty-panel">
+      <span class="difficulty-label">DIFFICULTY</span>
+      <button id="modeEasy" class="difficulty-btn active" onclick="setDifficulty('easy')">easy</button>
+      <button id="modeNormal" class="difficulty-btn" onclick="setDifficulty('normal')">normal</button>
+      <button id="modeHard" class="difficulty-btn" onclick="setDifficulty('hard')">hard</button>
+    </div>
+    <div class="top-stats">
+      <span class="pill" id="comboPill">Combo x1</span>
+      <span class="pill" id="bestPill">Best score: 0</span>
+      <span class="pill" id="bestComboPill">Best combo: x1</span>
+    </div>
+
+    <div class="counter">
+      <button id="minusBtn" class="btn-minus" onclick="handleBaseClick(-1, event)" aria-label="Decrease">−</button>
+      <div class="count" id="count">0</div>
+      <button id="plusBtn" class="btn-plus" onclick="handleBaseClick(1, event)" aria-label="Increase">+</button>
+    </div>
+
+    <div class="boost-groups">
+      <div class="boost-row">
+        <button class="boost-btn" onclick="addBoost(10, event)">+10</button>
+        <button class="boost-btn" onclick="addBoost(50, event)">+50</button>
+        <button class="boost-btn" onclick="addBoost(100, event)">+100</button>
+        <button class="boost-btn" onclick="addBoost(1000, event)">+1000</button>
+      </div>
+      <div class="boost-row">
+        <button class="boost-btn minus" onclick="addBoost(-10, event)">-10</button>
+        <button class="boost-btn minus" onclick="addBoost(-50, event)">-50</button>
+        <button class="boost-btn minus" onclick="addBoost(-100, event)">-100</button>
+        <button class="boost-btn minus" onclick="addBoost(-1000, event)">-1000</button>
+      </div>
+    </div>
+    <div class="control-row">
+      <button class="small-btn" onclick="spinRoulette(event)">spin</button>
+    </div>
+    <div class="meta-row">
+      <div class="card">
+        <h4>QUESTS OF THE DAY</h4>
+        <ul id="questsList"></ul>
+      </div>
+      <div class="card">
+        <h4>ACHIEVEMENTS</h4>
+        <ul id="achievementsList"></ul>
+      </div>
+    </div>
   </div>
 
   <script>
     let count = 0;
-    const display = document.getElementById('count');
+    let combo = 1;
+    let comboTimeout;
+    let fireworkCounter = 0;
+    let bestScore = 0;
+    let bestCombo = 1;
+    let difficulty = 'easy';
+    let hardFadeTimer;
+    let maxWinTimer;
+    let easyAmbientTimer;
+    let lastMouseX = window.innerWidth / 2;
+    let lastMouseY = window.innerHeight / 2;
 
-    function update(delta) {
-      count += delta;
+    const display = document.getElementById('count');
+    const effectsLayer = document.getElementById('effectsLayer');
+    const plusBtn = document.getElementById('plusBtn');
+    const minusBtn = document.getElementById('minusBtn');
+    const hardImageOverlay = document.getElementById('hardImageOverlay');
+    const hardOverlay = document.getElementById('hardOverlay');
+    const maxWinOverlay = document.getElementById('maxWinOverlay');
+    const maxWinLabel = document.getElementById('maxWinLabel');
+    const resultOverlay = document.getElementById('resultOverlay');
+    const resultLabel = document.getElementById('resultLabel');
+    const comboPill = document.getElementById('comboPill');
+    const bestPill = document.getElementById('bestPill');
+    const bestComboPill = document.getElementById('bestComboPill');
+    const questsList = document.getElementById('questsList');
+    const achievementsList = document.getElementById('achievementsList');
+    const modeButtons = {
+      easy: document.getElementById('modeEasy'),
+      normal: document.getElementById('modeNormal'),
+      hard: document.getElementById('modeHard')
+    };
+    const evasiveButtons = [plusBtn, minusBtn];
+    const evadeConfig = {
+      easy: { threshold: 92, strength: 12, maxOffset: 58, returnDamping: 0.8 },
+      normal: { threshold: 130, strength: 24, maxOffset: 95, returnDamping: 0.86 },
+      hard: { threshold: 165, strength: 33, maxOffset: 136, returnDamping: 0.9 }
+    };
+    const quests = {
+      reach777: { text: 'Reach 777', done: false },
+      firework5: { text: 'Trigger exactly 5 fireworks', done: false, failed: false }
+    };
+    const achievements = {
+      score100: false,
+      score1000: false,
+      scoreMinus500: false,
+      comboMaster: false
+    };
+
+    loadState();
+    renderQuests();
+    renderAchievements();
+    refreshScoreboard();
+    setupEvadingButtons();
+    startEasyAmbient();
+
+    function handleBaseClick(delta, event) {
+      evadeButton(event.currentTarget, event.clientX, event.clientY, true);
+      applyDelta(delta, event.currentTarget, { allowCritical: true, useCombo: true, showParticles: true });
+    }
+
+    function applyDelta(delta, sourceButton, options = {}) {
+      const now = Date.now();
+      const allowCritical = Boolean(options.allowCritical);
+      const useCombo = Boolean(options.useCombo);
+      const showParticles = options.showParticles !== false;
+
+      if (useCombo) {
+        combo = now - (window.__lastActionTs || 0) < 900 ? combo + 1 : 1;
+        window.__lastActionTs = now;
+      } else {
+        combo = 1;
+      }
+
+      const comboFactor = useCombo ? 1 + Math.min((combo - 1) * 0.15, 2) : 1;
+      let finalDelta = delta;
+      const critical = allowCritical ? rollCritical(delta) : null;
+
+      if (critical) {
+        finalDelta = finalDelta * critical.multiplier;
+        showCriticalPopup(critical.multiplier, sourceButton);
+        triggerMaxWin(critical.multiplier);
+      }
+
+      finalDelta = Math.round(finalDelta * comboFactor);
+      count += finalDelta;
       display.textContent = count;
       display.className = 'count' + (count > 0 ? ' positive' : count < 0 ? ' negative' : '');
+      updateComboUi(comboFactor);
+
+      if (showParticles && sourceButton) {
+        spawnSymbolParticles(finalDelta >= 0 ? '+' : '-', sourceButton, comboFactor);
+      }
+
+      if (count !== 0 && count % 100 === 0) {
+        launchFirework(getFireworkIntensity(Math.abs(count)));
+        fireworkCounter += 1;
+        updateFireworkQuest();
+      }
+
+      checkQuest777();
+      checkAchievements();
+      updateRecords();
+      refreshScoreboard();
+    }
+
+    function rollCritical(delta) {
+      if (delta === 0) return null;
+      const chance = Math.random();
+      if (chance < 0.004) {
+        return { multiplier: 600 };
+      }
+      if (chance < 0.03) {
+        return { multiplier: 5 };
+      }
+      return null;
+    }
+
+    function triggerMaxWin(multiplier) {
+      window.clearTimeout(maxWinTimer);
+      document.body.classList.add('max-win');
+      maxWinLabel.textContent = `MAX WIN! x${multiplier}`;
+      maxWinOverlay.classList.add('show');
+      spawnCoinRain(multiplier === 600 ? 160 : 80);
+
+      maxWinTimer = window.setTimeout(() => {
+        document.body.classList.remove('max-win');
+        maxWinOverlay.classList.remove('show');
+      }, 5000);
+    }
+
+    function showCriticalPopup(multiplier, sourceButton) {
+      if (!sourceButton) return;
+      const rect = sourceButton.getBoundingClientRect();
+      const text = document.createElement('span');
+      text.className = 'cheer-text';
+      text.textContent = multiplier === 600 ? 'ULTRA CRIT x600' : 'CRIT x5';
+      text.style.left = `${rect.left + rect.width / 2}px`;
+      text.style.top = `${rect.top - 10}px`;
+      text.style.setProperty('--dx', `${(Math.random() - 0.5) * 160}px`);
+      text.style.setProperty('--dy', `${-120 - Math.random() * 80}px`);
+      effectsLayer.appendChild(text);
+      text.addEventListener('animationend', () => text.remove(), { once: true });
+    }
+
+    function spawnCoinRain(totalCoins) {
+      for (let i = 0; i < totalCoins; i++) {
+        const coin = document.createElement('span');
+        coin.className = 'coin-rain';
+        coin.textContent = '🪙';
+        coin.style.left = `${Math.random() * window.innerWidth}px`;
+        coin.style.top = `${-20 - Math.random() * 120}px`;
+        coin.style.setProperty('--dx', `${(Math.random() - 0.5) * 220}px`);
+        coin.style.setProperty('--dy', `${window.innerHeight * (0.72 + Math.random() * 0.5)}px`);
+        coin.style.animationDelay = `${Math.random() * 380}ms`;
+        effectsLayer.appendChild(coin);
+        coin.addEventListener('animationend', () => coin.remove(), { once: true });
+      }
+    }
+
+    function updateComboUi(comboFactor) {
+      comboPill.textContent = `Combo x${combo}`;
+      comboPill.style.transform = combo > 1 ? `scale(${Math.min(1.25, 1 + combo * 0.02)})` : 'scale(1)';
+      comboPill.style.borderColor = combo > 1 ? 'rgba(233, 63, 122, 0.9)' : 'rgba(110, 30, 57, 0.4)';
+
+      window.clearTimeout(comboTimeout);
+      comboTimeout = window.setTimeout(() => {
+        combo = 1;
+        comboPill.textContent = 'Combo x1';
+        comboPill.style.transform = 'scale(1)';
+        comboPill.style.borderColor = 'rgba(110, 30, 57, 0.4)';
+      }, 1000);
+    }
+
+    function setupEvadingButtons() {
+      evasiveButtons.forEach((button) => {
+        button.classList.add('btn-evade');
+        button.dataset.offsetX = '0';
+        button.dataset.offsetY = '0';
+      });
+
+      document.addEventListener('mousemove', (event) => {
+        lastMouseX = event.clientX;
+        lastMouseY = event.clientY;
+        evasiveButtons.forEach((button) => {
+          evadeButton(button, event.clientX, event.clientY);
+        });
+      });
+
+      document.addEventListener('mouseleave', () => {
+        evasiveButtons.forEach((button) => {
+          button.dataset.offsetX = '0';
+          button.dataset.offsetY = '0';
+          button.style.left = '0px';
+          button.style.top = '0px';
+        });
+      });
+    }
+
+    function setDifficulty(mode) {
+      if (!evadeConfig[mode]) {
+        return;
+      }
+
+      difficulty = mode;
+      Object.entries(modeButtons).forEach(([key, btn]) => {
+        btn.classList.toggle('active', key === mode);
+      });
+
+      document.body.classList.toggle('hard-mode', mode === 'hard');
+      document.body.classList.toggle('normal-mode', mode === 'normal');
+
+      if (mode === 'hard') {
+        stopEasyAmbient();
+        window.clearTimeout(hardFadeTimer);
+        hardImageOverlay.classList.remove('faded');
+        hardImageOverlay.classList.add('show-full');
+
+        hardFadeTimer = window.setTimeout(() => {
+          hardImageOverlay.classList.add('faded');
+        }, 550);
+
+        hardOverlay.classList.add('show');
+        window.setTimeout(() => {
+          hardOverlay.classList.remove('show');
+        }, 1600);
+      } else {
+        window.clearTimeout(hardFadeTimer);
+        hardImageOverlay.classList.remove('show-full');
+        hardImageOverlay.classList.remove('faded');
+        if (mode === 'easy' || mode === 'normal') {
+          startEasyAmbient();
+        } else {
+          stopEasyAmbient();
+        }
+      }
+    }
+
+    function startEasyAmbient() {
+      if (easyAmbientTimer) return;
+      easyAmbientTimer = window.setInterval(() => {
+        spawnEasyAmbientParticle();
+      }, 460);
+    }
+
+    function stopEasyAmbient() {
+      if (!easyAmbientTimer) return;
+      window.clearInterval(easyAmbientTimer);
+      easyAmbientTimer = null;
+    }
+
+    function spawnEasyAmbientParticle() {
+      if (difficulty !== 'easy' && difficulty !== 'normal') return;
+      const symbols = difficulty === 'normal'
+        ? ['🙂', '😊', '😇', '🩵']
+        : ['💗', '🌸', '🌼'];
+      const particle = document.createElement('span');
+      const startX = Math.random() * window.innerWidth;
+      const startY = -20 - Math.random() * 40;
+      const driftX = (Math.random() - 0.5) * 220;
+      const fallY = window.innerHeight * (0.7 + Math.random() * 0.38);
+      const size = 24 + Math.random() * 20;
+
+      particle.className = `ambient-particle${difficulty === 'normal' ? ' normal' : ''}`;
+      particle.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      particle.style.left = `${startX}px`;
+      particle.style.top = `${startY}px`;
+      particle.style.fontSize = `${size}px`;
+      particle.style.setProperty('--dx', `${driftX}px`);
+      particle.style.setProperty('--dy', `${fallY}px`);
+      if (difficulty === 'normal') {
+        particle.style.color = '#0ea5e9';
+        particle.style.textShadow = '0 0 8px rgba(14, 165, 233, 0.35)';
+      }
+
+      effectsLayer.appendChild(particle);
+      particle.addEventListener('animationend', () => particle.remove(), { once: true });
+    }
+
+    function evadeButton(button, mouseX, mouseY, force = false) {
+      const rect = button.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      const dx = centerX - mouseX;
+      const dy = centerY - mouseY;
+      const distance = Math.hypot(dx, dy);
+      const cfg = evadeConfig[difficulty];
+      const threshold = cfg.threshold;
+      const maxOffset = cfg.maxOffset;
+
+      let offsetX = Number.parseFloat(button.dataset.offsetX || '0');
+      let offsetY = Number.parseFloat(button.dataset.offsetY || '0');
+
+      if (force || distance < threshold) {
+        const baseStrength = force
+          ? cfg.strength * 1.7
+          : ((threshold - distance) / threshold) * cfg.strength;
+        const strength = Math.max(baseStrength, 6);
+        const nx = dx / (distance || 1);
+        const ny = dy / (distance || 1);
+        offsetX += nx * strength + (Math.random() - 0.5) * 2;
+        offsetY += ny * strength + (Math.random() - 0.5) * 2;
+      } else {
+        offsetX *= cfg.returnDamping;
+        offsetY *= cfg.returnDamping;
+      }
+
+      offsetX = Math.max(-maxOffset, Math.min(maxOffset, offsetX));
+      offsetY = Math.max(-maxOffset, Math.min(maxOffset, offsetY));
+
+      button.dataset.offsetX = String(offsetX);
+      button.dataset.offsetY = String(offsetY);
+      button.style.left = `${offsetX}px`;
+      button.style.top = `${offsetY}px`;
+    }
+
+    function spawnSymbolParticles(symbol, sourceElement, comboFactor = 1) {
+      const { left, top, width, height } = sourceElement.getBoundingClientRect();
+      const originX = left + width / 2;
+      const originY = top + height / 2;
+      const particlesCount = Math.min(40, 14 + Math.floor(comboFactor * 8));
+
+      for (let i = 0; i < particlesCount; i++) {
+        const particle = document.createElement('span');
+        const direction = i % 2 === 0 ? 1 : -1;
+        const spreadX = direction * (50 + Math.random() * (80 + comboFactor * 45));
+        const spreadY = (Math.random() - 0.5) * (120 + comboFactor * 35);
+        const size = 26 + Math.random() * (10 + comboFactor * 6);
+
+        particle.className = 'symbol-particle';
+        particle.textContent = symbol;
+        particle.style.left = `${originX}px`;
+        particle.style.top = `${originY}px`;
+        particle.style.fontSize = `${size}px`;
+        particle.style.setProperty('--dx', `${spreadX}px`);
+        particle.style.setProperty('--dy', `${spreadY}px`);
+
+        effectsLayer.appendChild(particle);
+        particle.addEventListener('animationend', () => particle.remove(), { once: true });
+      }
+    }
+
+    function addBoost(delta, event) {
+      const sourceButton = event.currentTarget;
+      animateTransferChip(delta, sourceButton, display, () => {
+        applyDelta(delta, sourceButton, { allowCritical: true, useCombo: true, showParticles: true });
+      });
+    }
+
+    function spinRoulette(event) {
+      const sourceButton = event.currentTarget;
+      const outcomes = [-300, -120, -80, -30, 20, 45, 100, 250, 600];
+      const delta = outcomes[Math.floor(Math.random() * outcomes.length)];
+      animateTransferChip(delta, sourceButton, display, () => {
+        applyDelta(delta, sourceButton, { allowCritical: false, useCombo: true, showParticles: true });
+      });
+      launchFirework(1);
+    }
+
+    function animateTransferChip(delta, sourceElement, targetElement, onArrive) {
+      const sourceRect = sourceElement.getBoundingClientRect();
+      const targetRect = targetElement.getBoundingClientRect();
+
+      const chip = document.createElement('span');
+      chip.className = `transfer-chip ${delta >= 0 ? 'positive' : 'negative'}`;
+      chip.textContent = `${delta > 0 ? '+' : ''}${delta}`;
+      chip.style.left = `${sourceRect.left + sourceRect.width / 2}px`;
+      chip.style.top = `${sourceRect.top + sourceRect.height / 2}px`;
+      effectsLayer.appendChild(chip);
+
+      requestAnimationFrame(() => {
+        chip.classList.add('is-moving');
+        chip.style.left = `${targetRect.left + targetRect.width / 2}px`;
+        chip.style.top = `${targetRect.top + targetRect.height / 2}px`;
+      });
+
+      const handleTransitionEnd = (event) => {
+        if (event.target !== chip || event.propertyName !== 'opacity') {
+          return;
+        }
+        chip.removeEventListener('transitionend', handleTransitionEnd);
+        chip.remove();
+        onArrive();
+      };
+      chip.addEventListener('transitionend', handleTransitionEnd);
+    }
+
+    function getFireworkIntensity(absValue) {
+      if (absValue % 1000 === 0) {
+        return 3;
+      }
+
+      if (absValue % 500 === 0) {
+        return 2;
+      }
+
+      return 1;
+    }
+
+    function launchFirework(intensity = 1) {
+      const colors = ['#fb7185', '#fda4af', '#f43f5e', '#f9a8d4', '#ffffff', '#fecdd3'];
+      const labels = ['WOW!', 'Good!'];
+      const intensityConfig = {
+        1: { rainCount: 64, textCount: 8, driftX: 120, fallMin: 0.65, fallExtra: 0.45 },
+        2: { rainCount: 100, textCount: 12, driftX: 165, fallMin: 0.72, fallExtra: 0.52 },
+        3: { rainCount: 150, textCount: 18, driftX: 220, fallMin: 0.78, fallExtra: 0.58 }
+      };
+      const cfg = intensityConfig[intensity] || intensityConfig[1];
+
+      for (let i = 0; i < cfg.rainCount; i++) {
+        const particle = document.createElement('span');
+        const startX = Math.random() * window.innerWidth;
+        const startY = -10 - Math.random() * 40;
+        const driftX = (Math.random() - 0.5) * cfg.driftX;
+        const fallY = window.innerHeight * (cfg.fallMin + Math.random() * cfg.fallExtra);
+
+        particle.className = 'firework-rain-particle';
+        particle.style.left = `${startX}px`;
+        particle.style.top = `${startY}px`;
+        particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+        particle.style.setProperty('--dx', `${driftX}px`);
+        particle.style.setProperty('--dy', `${fallY}px`);
+        particle.style.animationDelay = `${Math.random() * 500}ms`;
+
+        effectsLayer.appendChild(particle);
+        particle.addEventListener('animationend', () => particle.remove(), { once: true });
+      }
+
+      for (let i = 0; i < cfg.textCount; i++) {
+        const text = document.createElement('span');
+        const startX = window.innerWidth * (0.2 + Math.random() * 0.6);
+        const startY = 30 + Math.random() * 90;
+        const driftX = (Math.random() - 0.5) * (140 + intensity * 40);
+        const fallY = 170 + Math.random() * (130 + intensity * 50);
+
+        text.className = 'cheer-text';
+        text.textContent = labels[Math.floor(Math.random() * labels.length)];
+        text.style.left = `${startX}px`;
+        text.style.top = `${startY}px`;
+        text.style.setProperty('--dx', `${driftX}px`);
+        text.style.setProperty('--dy', `${fallY}px`);
+        text.style.animationDelay = `${80 + Math.random() * 450}ms`;
+
+        effectsLayer.appendChild(text);
+        text.addEventListener('animationend', () => text.remove(), { once: true });
+      }
+    }
+
+    function checkQuest777() {
+      if (!quests.reach777.done && count >= 777) {
+        quests.reach777.done = true;
+        renderQuests();
+      }
+    }
+
+    function updateFireworkQuest() {
+      if (quests.firework5.done || quests.firework5.failed) {
+        renderQuests();
+        return;
+      }
+
+      if (fireworkCounter === 5) {
+        quests.firework5.done = true;
+      } else if (fireworkCounter > 5) {
+        quests.firework5.failed = true;
+      }
+      renderQuests();
+    }
+
+    function checkAchievements() {
+      if (!achievements.score100 && count >= 100) achievements.score100 = true;
+      if (!achievements.score1000 && count >= 1000) achievements.score1000 = true;
+      if (!achievements.scoreMinus500 && count <= -500) achievements.scoreMinus500 = true;
+      if (!achievements.comboMaster && combo >= 10) achievements.comboMaster = true;
+      renderAchievements();
+      saveState();
+    }
+
+    function renderQuests() {
+      const fireworkStatus = quests.firework5.done
+        ? 'done'
+        : quests.firework5.failed
+          ? 'failed'
+          : `progress (${fireworkCounter}/5)`;
+
+      questsList.innerHTML = `
+        <li>${quests.reach777.done ? '✅' : '🕒'} Reach 777</li>
+        <li>${quests.firework5.done ? '✅' : quests.firework5.failed ? '❌' : '🕒'} Trigger exactly 5 fireworks - ${fireworkStatus}</li>
+      `;
+    }
+
+    function renderAchievements() {
+      achievementsList.innerHTML = `
+        <li>${achievements.score100 ? '🏅' : '▫️'} 100 milestone</li>
+        <li>${achievements.score1000 ? '🏆' : '▫️'} 1000 milestone</li>
+        <li>${achievements.scoreMinus500 ? '⚡' : '▫️'} -500 milestone</li>
+        <li>${achievements.comboMaster ? '🔥' : '▫️'} Max combo x10</li>
+      `;
+    }
+
+    function refreshScoreboard() {
+      bestPill.textContent = `Best score: ${bestScore}`;
+      bestComboPill.textContent = `Best combo: x${bestCombo}`;
+    }
+
+    function updateRecords() {
+      if (count > bestScore) bestScore = count;
+      if (combo > bestCombo) bestCombo = combo;
+      saveState();
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem('counterGameStateV2');
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        if (typeof saved.bestScore === 'number') bestScore = saved.bestScore;
+        if (typeof saved.bestCombo === 'number') bestCombo = saved.bestCombo;
+        if (saved.achievements && typeof saved.achievements === 'object') {
+          Object.assign(achievements, saved.achievements);
+        }
+      } catch (_err) {
+        /* ignore corrupted local state */
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem('counterGameStateV2', JSON.stringify({
+        bestScore,
+        bestCombo,
+        achievements
+      }));
     }
   </script>
 </body>
